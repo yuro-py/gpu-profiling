@@ -1,0 +1,41 @@
+# Python and environment artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Model and Hugging Face cache artifacts
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+models/
+.cache/
+huggingface/
+
+# Experiment outputs and profiler reports
+experiments/logs/*
+!experiments/logs/.gitkeep
+experiments/results/*
+!experiments/results/.gitkeep
+reports/nsys/*
+!reports/nsys/.gitkeep
+reports/ncu/*
+!reports/ncu/.gitkeep
+tmp/profiler/*
+!tmp/profiler/.gitkeep
+*.nsys-rep
+*.qdrep
+*.sqlite
+*.ncu-rep
+*.csv
+*.log
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
