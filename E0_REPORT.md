@@ -118,4 +118,4 @@ Do not run a profiling workload as part of E0. NCU's `--version` command checks 
 - PyTorch/CUDA compatibility and full model cache presence remain unverified on the target machine.
 - Profiler version output does not guarantee driver/tool compatibility, trace permissions, or counter access.
 - Root-run NCU may leave root-owned files; keep NCU artifacts in `reports/ncu/` and manage ownership per individual report. Use `reports/nsys/` for normal-user NSys output.
-- Push status is pending because this environment could not resolve the GitHub host during remote inspection. No history was rewritten.
+- Push status: both E0 commits were pushed to `origin/main`; final commit is `906fbd6f38b5896c1e8c4d89f71cd7b322fc87dd`. The working tree is clean. The existing repository history was preserved.
