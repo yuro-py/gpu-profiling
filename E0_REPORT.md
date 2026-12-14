@@ -57,7 +57,7 @@ These are observations about the current Codex execution environment, not claims
 - Nsight Compute: `/usr/bin/ncu`, version 2026.4.0.0.
 - `/proc/driver/nvidia/params` reports `RmProfilingAdminOnly: 1` in this environment. This supports using privileged NCU here but does not validate the user's local driver policy or prove a profiler capture works.
 - PyTorch and Transformers are not installed here; PyTorch CUDA availability/device properties could not be checked.
-- A Hugging Face cache entry and snapshot metadata for `Qwen/Qwen3-0.6B` exist here, but the `model.safetensors` link points to a missing blob. The model weights therefore are not fully available in this environment.
+- A Hugging Face cache entry and snapshot metadata for `Qwen/Qwen3-0.6B` exist here. Its `model.safetensors` link resolves to a 1,503,300,328-byte weight file. Cache presence was inspected; loading the model was deliberately not attempted.
 - Disk at `/home`: 475G total, 196G available. RAM: 15GiB total, 7.5GiB available at inspection time.
 - Repository was clean at inspection. A live remote lookup failed with DNS resolution error (`Could not resolve hostname github.com`); remote connectivity is not validated.
 
@@ -92,6 +92,7 @@ if torch.cuda.is_available():
 PY
 printf 'HF_HOME=%s\n' "${HF_HOME:-$HOME/.cache/huggingface}"
 ls -la "${HF_HOME:-$HOME/.cache/huggingface}/hub/models--Qwen--Qwen3-0.6B/snapshots" 2>&1
+test -f "${HF_HOME:-$HOME/.cache/huggingface}/hub/models--Qwen--Qwen3-0.6B/snapshots/$(cat "${HF_HOME:-$HOME/.cache/huggingface}/hub/models--Qwen--Qwen3-0.6B/refs/main")/model.safetensors" && echo 'model weight link resolves' || echo 'model weight link missing'
 command -v nsys && nsys --version
 command -v ncu && ncu --version
 id
@@ -101,7 +102,7 @@ df -h .
 free -h
 ```
 
-The PyTorch snippet should be run only if PyTorch is already installed; it imports but does not load a model or run inference. If it is not installed, record that fact; E0 does not install it. Check that the selected snapshot's `model.safetensors` link resolves before considering the cache complete, without downloading anything.
+The PyTorch snippet should be run only if PyTorch is already installed; it imports but does not load a model or run inference. If it is not installed, record that fact; E0 does not install it. The command block checks that the selected snapshot's `model.safetensors` link resolves without downloading anything. A resolved weight path confirms a cached file exists, not that PyTorch can load it.
 
 For actual NCU counter access, the prescribed future invocation prefix is exactly:
 
