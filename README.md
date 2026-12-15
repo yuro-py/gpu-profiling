@@ -1,3 +1,5 @@
+![Banner](./banner.jpg)
+
 # GPU Inference Profiling — Qwen3-0.6B
 
 A hands-on GPU inference performance engineering project using **PyTorch, NVIDIA Nsight Systems, and NVIDIA Nsight Compute**.
